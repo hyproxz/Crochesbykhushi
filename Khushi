@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Crochets by Khushi | Handcrafted With Love</title>
+
+  <meta name="description"
+        content="Crochets by Khushi — beautiful handcrafted crochet goods made with love.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    /* =========================================================
+       BRAND COLORS
+       ========================================================= */
+
+    :root {
+      --blush: #F0DCDD;
+      --blush-light: #FFF9F7;
+      --dusty-rose: #DBA9AD;
+      --deep-rose: #A33C51;
+      --deep-rose-dark: #7F2D3E;
+      --sage: #9BA878;
+      --sage-light: #E6E9D9;
+      --cream: #FFF9F7;
+      --white: #FFFFFF;
+      --text: #493B3D;
+      --muted: #806E70;
+      --border: #E8C9CB;
+      --shadow: 0 15px 45px rgba(163, 60, 81, 0.12);
+
+      --radius: 18px;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: auto;
+    }
+
+    /* =========================================================
+       DECORATIVE FLOWERS
+       ========================================================= */
+
+    .flower-decoration {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.5;
+      font-size: 70px;
+    }
+
+    .flower-1 {
+      top: 100px;
+      left: -15px;
+      transform: rotate(-20deg);
+    }
+
+    .flower-2 {
+      top: 60px;
+      right: 10px;
+      transform: rotate(20deg);
+    }
+
+    .flower-3 {
+      bottom: 20px;
+      left: 10px;
+      transform: rotate(25deg);
+    }
+
+    /* =========================================================
+       ANNOUNCEMENT BAR
+       ========================================================= */
+
+    .announcement {
+      background: var(--deep-rose);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       NAVBAR
+       ========================================================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 249, 247, 0.95);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--dusty-rose);
+      display: grid;
+      place-items: center;
+      color: var(--deep-rose);
+      background: var(--blush);
+      font-family: "DM Serif Display", serif;
+      font-size: 25px;
+    }
+
+    .brand-text strong {
+      display: block;
+      color: var(--deep-rose);
+      font-family: "DM Serif Display", serif;
+      font-size: 21px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--deep-rose);
+    }
+
+    .cart-button {
+      border: 0;
+      background: var(--deep-rose);
+      color: white;
+      padding: 11px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      background: var(--sage);
+      border-radius: 50%;
+      font-size: 10px;
+      border: 2px solid var(--cream);
+    }
+
+    .mobile-menu {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 26px;
+      color: var(--deep-rose);
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .hero {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(219,169,173,.35), transparent 30%),
+        radial-gradient(circle at 90% 70%, rgba(155,168,120,.18), transparent 30%),
+        var(--blush);
+    }
+
+    .hero-content {
+      width: min(92%, var(--max-width));
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      color: var(--deep-rose);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-family: "DM Serif Display", serif;
+      color: var(--deep-rose);
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: .98;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 em {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      border: 0;
+      padding: 14px 23px;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .primary-btn {
+      color: white;
+      background: var(--deep-rose);
+      box-shadow: 0 10px 25px rgba(163,60,81,.2);
+    }
+
+    .primary-btn:hover {
+      background: var(--deep-rose-dark);
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      color: var(--deep-rose);
+      background: transparent;
+      border: 1px solid var(--deep-rose);
+    }
+
+    .secondary-btn:hover {
+      background: white;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 480px;
+      display: grid;
+      place-items: center;
+    }
+
+    .yarn-circle {
+      width: min(430px, 85vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid rgba(163,60,81,.2);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .yarn-circle::before {
+      content: "🧶";
+      font-size: 145px;
+      filter: drop-shadow(0 12px 15px rgba(0,0,0,.12));
+    }
+
+    .floating-card {
+      position: absolute;
+      background: rgba(255,255,255,.92);
+      padding: 15px 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .floating-card.one {
+      top: 45px;
+      right: 10px;
+    }
+
+    .floating-card.two {
+      bottom: 40px;
+      left: 0;
+    }
+
+    /* =========================================================
+       SECTION
+       ========================================================= */
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-family: "DM Serif Display", serif;
+      color: var(--deep-rose);
+      font-size: clamp(35px, 5vw, 50px);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 10px auto 0;
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       FEATURES
+       ========================================================= */
+
+    .features {
+      background: white;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 25px 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .feature h3 {
+      color: var(--deep-rose);
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       PRODUCTS
+       ========================================================= */
+
+    .products {
+      background: var(--cream);
+    }
+
+    .category-filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--deep-rose);
+      border-radius: 50px;
+      padding: 9px 17px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--deep-rose);
+      color: white;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-image {
+      height: 240px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, white, var(--blush));
+      font-size: 85px;
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--sage);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 50px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-category {
+      font-size: 9px;
+      color: var(--sage);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-info h3 {
+      color: var(--deep-rose);
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      margin: 4px 0;
+    }
+
+    .product-info p {
+      color: var(--muted);
+      font-size: 11px;
+      min-height: 35px;
+    }
+
+    .product-bottom {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price {
+      color: var(--deep-rose);
+      font-weight: 800;
+    }
+
+    .add-btn {
+      border: 0;
+      background: var(--deep-rose);
+      color: white;
+      padding: 9px 13px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       CUSTOM ORDER
+       ========================================================= */
+
+    .custom-section {
+      background: var(--blush);
+    }
+
+    .custom-box {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 28px;
+      padding: 45px;
+      box-shadow: var(--shadow);
+    }
+
+    .custom-box h2 {
+      text-align: center;
+      color: var(--deep-rose);
+      font-family: "DM Serif Display", serif;
+      font-size: 40px;
+    }
+
+    .custom-box > p {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 8px auto 30px;
+      font-size: 13px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      color: var(--deep-rose);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 13px;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--deep-rose);
+      box-shadow: 0 0 0 3px rgba(163,60,81,.08);
+    }
+
+    /* =========================================================
+       ABOUT
+       ========================================================= */
+
+    .about {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-art {
+      min-height: 430px;
+      background: var(--blush);
+      border-radius: 50% 50% 20px 20px;
+      display: grid;
+      place-items: center;
+      font-size: 120px;
+      border: 1px solid var(--border);
+    }
+
+    .about h2 {
+      color: var(--deep-rose);
+      font-family: "DM Serif Display", serif;
+      font-size: 50px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .signature {
+      color: var(--deep-rose);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 22px;
+      margin-top: 25px;
+    }
+
+    /* =========================================================
+       INSTAGRAM
+       ========================================================= */
+
+    .instagram {
+      background: var(--sage-light);
+    }
+
+    .instagram-box {
+      text-align: center;
+    }
+
+    .instagram-handle {
+      display: inline-block;
+      color: var(--deep-rose);
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+
+    footer {
+      background: #6E4A50;
+      color: white;
+      padding: 55px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    footer h3 {
+      font-family: "DM Serif Display", serif;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    footer p,
+    footer a {
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+    }
+
+    footer a {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      margin-top: 35px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      text-align: center;
+      font-size: 10px;
+      color: rgba(255,255,255,.65);
+    }
+
+    /* =========================================================
+       CART DRAWER
+       ========================================================= */
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(60,30,35,.4);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: min(440px, 94vw);
+      background: var(--cream);
+      transform: translateX(100%);
+      transition: .35s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-overlay.open .cart-drawer {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: white;
+    }
+
+    .cart-header h2 {
+      font-family: "DM Serif Display", serif;
+      color: var(--deep-rose);
+    }
+
+    .close-cart {
+      border: 0;
+      background: var(--blush);
+      color: var(--deep-rose);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 20px;
+      font-size: 13px;
+    }
+
+    .cart-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 55px 1fr auto;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .cart-item-image {
+      width: 55px;
+      height: 55px;
+      background: var(--blush);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+    }
+
+    .cart-item h4 {
+      color: var(--deep-rose);
+      font-size: 12px;
+    }
+
+    .cart-item small {
+      color: var(--muted);
+      display: block;
+      font-size: 9px;
+      margin-top: 3px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .quantity button {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      border-radius: 50%;
+      color: var(--deep-rose);
+    }
+
+    .remove-item {
+      border: 0;
+      background: transparent;
+      color: #A65B69;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .cart-price {
+      font-weight: 800;
+      color: var(--deep-rose);
+      font-size: 12px;
+    }
+
+    .cart-bottom {
+      padding: 20px;
+      background: white;
+      border-top: 1px solid var(--border);
+    }
+
+    .coupon-area {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .coupon-area input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 11px;
+      text-transform: uppercase;
+      outline: none;
+      font-size: 11px;
+    }
+
+    .coupon-area button {
+      border: 0;
+      background: var(--sage);
+      color: white;
+      padding: 0 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .coupon-message {
+      font-size: 10px;
+      margin-top: -8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 7px 0;
+    }
+
+    .summary-row.discount {
+      color: var(--sage);
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+      color: var(--deep-rose);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      border: 0;
+      background: var(--deep-rose);
+      color: white;
+      padding: 14px;
+      border-radius: 50px;
+      font-weight: 800;
+      margin-top: 15px;
+    }
+
+    /* =========================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translate(-50%, 100px);
+      background: var(--deep-rose);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size
